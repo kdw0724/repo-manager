@@ -7,7 +7,7 @@
   const sel = new Set();
   let repos = [];
 
-  const token = () => { try { return JSON.parse(localStorage.getItem(NS + 'settings') || '{}').token || ''; } catch { return ''; } };
+  const token = () => { try { return localStorage.getItem('kdw_global_pat') || JSON.parse(localStorage.getItem(NS + 'settings') || '{}').token || ''; } catch { return ''; } };
   const hdr = () => ({ Accept: 'application/vnd.github+json', Authorization: `Bearer ${token()}` });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const locked = r => PROTECTED.includes(r.name);
