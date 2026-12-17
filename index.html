@@ -1,24 +1,37 @@
 <!DOCTYPE html>
-<html lang="ko" data-version="1.0">
+<html lang="ko" data-version="1.0.0">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<title>App</title>
+<title>Repo Manager</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=1.0">
+<link rel="stylesheet" href="style.css?v=1.0.0">
 </head>
 <body>
 <nav id="bar" aria-label="앱 제어">
-  <button id="btnUpdate" title="업데이트 확인" aria-label="업데이트 확인">v1.0 🔄</button>
+  <button id="btnUpdate" title="업데이트 확인" aria-label="업데이트 확인">v1.0.0 🔄</button>
   <button id="btnSettings" title="설정" aria-label="설정">⚙️</button>
   <button id="btnClose" title="종료" aria-label="종료">✕</button>
 </nav>
 
 <div id="offline" role="status" hidden>인터넷 연결이 끊겼습니다 <button id="btnRetry">재시도</button></div>
 
-<main id="app-root"></main>
+<main id="app-root">
+  <section class="rm-head">
+    <h1>Repo Manager</h1>
+    <div class="rm-tools">
+      <input id="rmSearch" type="search" placeholder="저장소 이름 검색" aria-label="저장소 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="rmAll">전체 선택</button>
+      <button id="rmNone">전체 해제</button>
+      <button id="rmReload">🔄 새로고침</button>
+    </div>
+    <p id="rmStatus" class="rm-status">불러오는 중...</p>
+  </section>
+  <section id="rmList" class="rm-list"></section>
+  <div id="rmFoot" class="rm-foot"><button id="rmDelete" class="danger" disabled>선택한 0개 영구 삭제</button></div>
+</main>
 
 <div id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
   <div class="sheet">
@@ -57,7 +70,8 @@
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="storage.js?v=1.0"></script>
-<script src="app.js?v=1.0"></script>
+<script src="storage.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+<script src="repos.js?v=1.0.0"></script>
 </body>
 </html>

@@ -139,3 +139,23 @@ select:focus, textarea:focus, input:not([type="checkbox"], [type="radio"], [type
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Repo Manager ---------- */
+.rm-head h1 { margin: 0 0 12px; font-size: 22px; }
+.rm-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.rm-tools input { flex: 1 1 200px; }
+.rm-status { color: var(--sub); font-size: 14px; margin: 10px 0 0; }
+.rm-list { display: grid; gap: 10px; padding-bottom: 80px; }
+.rm-item { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 14px 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.rm-item.locked { background: var(--field); }
+.rm-item input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; }
+.rm-name { font-weight: 700; word-break: break-all; }
+.rm-meta { color: var(--sub); font-size: 13px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.rm-desc { color: var(--sub); font-size: 14px; margin-top: 4px; word-break: break-word; }
+.rm-badge { padding: 2px 8px; border-radius: var(--pill); background: var(--soft); font-size: 12px; }
+.rm-badge.lock { background: var(--coral); }
+.rm-item a { color: var(--link); }
+.rm-foot { position: fixed; z-index: 10; left: 0; right: 0; bottom: calc(var(--bottom) + 12px); display: flex; justify-content: center; pointer-events: none; }
+.rm-foot button { pointer-events: auto; box-shadow: var(--shadow); }
+.rm-foot .danger { background: #E5484D; color: #fff; padding: 0 24px; min-height: var(--height); border: 0; border-radius: var(--pill); font-weight: 700; }
+.rm-foot .danger:disabled { opacity: .45; }
